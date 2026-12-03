@@ -28,13 +28,8 @@ cv2.putText(
 
 cv2.imshow("img", original_image)
 
-
-
-
-
 while True: 
     key = cv2.waitKey(1) & 0xff
     if key == 27:
         break
 cv2.destroyAllWindows()
-    

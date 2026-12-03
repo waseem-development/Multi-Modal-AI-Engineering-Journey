@@ -1,0 +1,65 @@
+AI & ML — Frequently Asked Questions
+
+Q1. What is Artificial Intelligence (AI)? Answer: Artificial
+Intelligence is a field of computer science focused on creating systems
+that can perform tasks that normally require human intelligence, such as
+reasoning, learning, problem-solving, and understanding language.
+
+Q2. What is Machine Learning (ML)? Answer: Machine Learning is a subset
+of Artificial Intelligence that enables computers to learn patterns from
+data and make predictions or decisions without being explicitly
+programmed for every task.
+
+Q3. What is the difference between AI and Machine Learning? Answer: AI
+is the broader field of building intelligent systems, while Machine
+Learning is one approach to achieving AI. ML systems learn from data,
+whereas AI also includes approaches based on rules, logic, and search
+algorithms.
+
+Q4. What is Deep Learning? Answer: Deep Learning is a subset of Machine
+Learning that uses artificial neural networks with multiple layers to
+learn complex patterns from large amounts of data. It is widely used in
+computer vision, speech recognition, and natural language processing.
+
+Q5. What is a Neural Network? Answer: A Neural Network is a
+computational model inspired by the structure of the human brain. It
+consists of interconnected artificial neurons organized into layers that
+process information and learn patterns by adjusting their weights.
+
+Q6. What is Supervised Learning? Answer: Supervised Learning is a
+Machine Learning approach in which a model learns from labeled training
+data. Each training example contains an input and its corresponding
+correct output. Classification and regression are common supervised
+learning tasks.
+
+Q7. What is Unsupervised Learning? Answer: Unsupervised Learning is a
+Machine Learning approach in which a model discovers hidden patterns or
+structures in unlabeled data. Clustering and dimensionality reduction
+are common examples.
+
+Q8. What is Natural Language Processing (NLP)? Answer: Natural Language
+Processing is a branch of AI that enables computers to understand,
+process, and generate human language. It is used in chatbots, machine
+translation, sentiment analysis, and text summarization.
+
+Q9. What are Large Language Models (LLMs)? Answer: Large Language Models
+are deep learning models trained on large collections of text to
+understand and generate human language. They can perform tasks such as
+answering questions, summarizing documents, writing code, and
+translating languages.
+
+Q10. What is an Embedding in AI? Answer: An embedding is a numerical
+vector representation of data, such as text or images. It captures
+meaningful features and relationships, allowing AI systems to compare
+information and perform tasks like semantic search and recommendation.
+
+Q11. What is RAG (Retrieval-Augmented Generation)? Answer: RAG is a
+technique that combines information retrieval with text generation. It
+retrieves relevant information from an external knowledge source and
+provides that context to an LLM so it can generate more relevant,
+grounded answers.
+
+Q12. What is an AI Agent? Answer: An AI Agent is a system that uses an
+AI model to understand a goal, make decisions, and perform actions using
+available tools. For example, an AI agent can search the web, retrieve
+information, execute functions, and complete multi-step tasks.
