@@ -1,0 +1,280 @@
+INTRODUCTION TO ARTIFICIAL NEURAL NETWORKS Study Notes for StudyMate
+Project Testing
+
+1.  WHAT IS AN ARTIFICIAL NEURAL NETWORK?
+
+An Artificial Neural Network (ANN) is a machine learning model inspired
+by the way biological nervous systems process information. It consists
+of connected computational units called neurons. These neurons receive
+numerical inputs, perform calculations, and pass their outputs to other
+neurons.
+
+Neural networks are used to learn patterns from data. They can be
+applied to tasks such as image classification, speech recognition,
+language processing, and predicting numerical values.
+
+An ANN does not think like a human brain. The biological nervous system
+is much more complex. The name refers to the loose inspiration behind
+the network’s connected structure.
+
+Example: A neural network trained to classify emails may learn patterns
+that help it distinguish spam messages from legitimate messages. It
+learns these patterns from examples rather than following only a fixed
+list of manually written rules.
+
+2.  THE STRUCTURE OF A NEURAL NETWORK
+
+A basic feedforward neural network usually contains three types of
+layers:
+
+Input layer: The input layer receives the features of a data example.
+For example, a house-price prediction model might receive features such
+as house size, number of bedrooms, and age of the building.
+
+Hidden layers: Hidden layers process information received from the
+previous layer. A network may contain one or many hidden layers. Each
+neuron calculates a weighted sum of its inputs, adds a bias, and applies
+an activation function.
+
+Output layer: The output layer produces the model’s prediction. Its
+structure depends on the task. A regression model may have one output
+neuron, while a classification model may have multiple output values.
+
+A network with multiple hidden layers is commonly described as a deep
+neural network.
+
+3.  NEURONS, WEIGHTS, AND BIASES
+
+A neuron receives input values and combines them using weights.
+
+A simplified calculation is:
+
+z = (x1 * w1) + (x2 * w2) + b
+
+Here: - x1 and x2 are input features. - w1 and w2 are weights. - b is
+the bias. - z is the weighted sum before activation.
+
+Weights determine how strongly individual inputs influence a neuron’s
+calculation. During training, the network adjusts its weights to improve
+its predictions.
+
+A bias is an additional learnable parameter. It allows a neuron to shift
+its output rather than forcing the calculation to pass through the
+origin.
+
+Example: Suppose a neuron receives two inputs: 2 and 3. Their weights
+are 0.5 and 0.2, and the bias is 1.
+
+z = (2 * 0.5) + (3 * 0.2) + 1 z = 2.6
+
+The value 2.6 is then passed to the neuron’s activation function.
+
+4.  ACTIVATION FUNCTIONS
+
+An activation function transforms a neuron’s weighted sum. It introduces
+non-linearity, allowing a neural network to learn relationships more
+complex than a simple linear function.
+
+Without non-linear activation functions, stacking multiple linear layers
+would still produce an overall linear transformation.
+
+Common activation functions include:
+
+Sigmoid: The sigmoid function maps any real-valued input to a value
+between 0 and 1. It is sometimes used in the output layer for binary
+classification when the output is interpreted as a probability.
+
+ReLU: The Rectified Linear Unit (ReLU) returns zero for negative inputs
+and returns the input itself for positive inputs.
+
+Formula: ReLU(x) = max(0, x)
+
+ReLU is widely used in hidden layers because it is simple and often
+helps neural networks train effectively.
+
+Tanh: The hyperbolic tangent function maps values to a range between -1
+and 1. Its output is centered around zero.
+
+Softmax: Softmax converts a vector of scores into values that sum to 1.
+It is commonly used in the output layer for multi-class classification.
+
+Example: For an image classifier with three classes—cat, dog, and
+bird—the softmax output might be: - Cat: 0.70 - Dog: 0.20 - Bird: 0.10
+
+The model’s highest predicted probability is for the cat class. These
+values represent the model’s output distribution, not a guarantee that
+the prediction is correct.
+
+5.  HOW A NEURAL NETWORK MAKES A PREDICTION
+
+The process of passing input data through a neural network to produce an
+output is called forward propagation.
+
+The general process is: 1. Input features enter the input layer. 2. Each
+layer calculates weighted sums and applies activation functions. 3. The
+resulting values move forward through the network. 4. The output layer
+produces a prediction.
+
+For example, a model receiving measurements of a flower may produce
+probabilities for different flower species. The predicted class is
+commonly selected from the class with the highest output score.
+
+6.  LOSS FUNCTIONS
+
+A loss function measures how different a model’s prediction is from the
+correct target.
+
+A training process uses the loss value to determine how well the model
+is performing on the training examples. The objective is generally to
+reduce the loss.
+
+Two common examples are:
+
+Mean Squared Error (MSE): MSE is commonly used for regression. It
+calculates the average of the squared differences between predicted and
+actual values.
+
+MSE = (1/n) * sum((actual - predicted)^2)
+
+Cross-Entropy Loss: Cross-entropy is commonly used for classification.
+It measures the difference between the target distribution and the
+model’s predicted probability distribution.
+
+The choice of loss function depends on the problem and the model’s
+output.
+
+7.  BACKPROPAGATION AND OPTIMIZATION
+
+Backpropagation is an algorithm used to calculate how the loss changes
+with respect to the network’s learnable parameters. It applies the chain
+rule of calculus to calculate gradients throughout the network.
+
+An optimizer uses these gradients to update the weights and biases.
+
+Gradient descent is a basic optimization method. It updates parameters
+in the direction that reduces the loss.
+
+A simplified update rule is:
+
+new_parameter = old_parameter - learning_rate * gradient
+
+The learning rate controls the size of each update.
+
+If the learning rate is too large, training may become unstable or fail
+to converge. If it is too small, training may take a long time.
+
+8.  THE TRAINING PROCESS
+
+A typical neural network training process includes the following steps:
+
+1.  Initialize the model’s weights and biases.
+2.  Pass a batch of training examples through the network.
+3.  Calculate the predictions.
+4.  Calculate the loss.
+5.  Use backpropagation to calculate gradients.
+6.  Use an optimizer to update the parameters.
+7.  Repeat the process for multiple batches and epochs.
+
+An epoch means one complete pass through the entire training dataset.
+
+A batch is a subset of training examples processed together during one
+training step. Batch training can make computation more efficient and
+provides a practical way to update parameters when datasets are large.
+
+9.  OVERFITTING AND UNDERFITTING
+
+Overfitting occurs when a model learns the training data too closely,
+including noise or unhelpful details. It may achieve very good
+performance on training data but perform poorly on new, unseen data.
+
+Underfitting occurs when a model is too simple or has not learned enough
+from the training data. It performs poorly on both training data and
+unseen data.
+
+Ways to reduce overfitting include: - Collecting more representative
+training data. - Applying regularization. - Using dropout in suitable
+neural network architectures. - Using data augmentation when
+appropriate. - Applying early stopping based on validation performance.
+
+A validation dataset helps monitor model performance during development.
+A test dataset should be kept separate and used for final evaluation.
+
+10. IMPORTANT TRAINING TERMS
+
+Parameters: Values learned by the model during training, such as weights
+and biases.
+
+Hyperparameters: Settings chosen before or during model development
+rather than learned directly as ordinary model parameters. Examples
+include learning rate, batch size, number of epochs, and number of
+hidden layers.
+
+Training set: The data used to fit the model’s parameters.
+
+Validation set: The data used to evaluate performance during model
+development and help make choices such as hyperparameter selection.
+
+Test set: A separate dataset used to estimate how well the final model
+performs on unseen data.
+
+Inference: The process of using a trained model to make predictions on
+new input data.
+
+11. PRACTICAL EXAMPLE: HOUSE PRICE PREDICTION
+
+Imagine building a neural network that predicts house prices.
+
+Input features might include: - Area of the house in square feet. -
+Number of bedrooms. - Number of bathrooms. - Age of the house.
+
+The network receives these features and produces one numerical output:
+the predicted price.
+
+Because the target is a continuous numerical value, this is a regression
+problem. A common choice is to use a single output neuron and a
+regression loss function such as Mean Squared Error.
+
+The dataset should be divided into training, validation, and test sets.
+The model learns from the training set, its development is monitored
+using the validation set, and its final performance is evaluated using
+the test set.
+
+A low training loss alone does not prove that the model will predict
+prices accurately for new houses. Performance on data that was not used
+for training is important.
+
+12. QUICK REVIEW QUESTIONS
+
+13. What is an Artificial Neural Network?
+
+14. What are the three common types of layers in a basic feedforward
+    neural network?
+
+15. What is the role of a weight?
+
+16. Why does a neuron use a bias?
+
+17. Why are activation functions important?
+
+18. What is the difference between ReLU and sigmoid?
+
+19. What happens during forward propagation?
+
+20. What does a loss function measure?
+
+21. What is the purpose of backpropagation?
+
+22. What does the learning rate control?
+
+23. What is an epoch?
+
+24. How is a batch different from an epoch?
+
+25. What is the difference between overfitting and underfitting?
+
+26. Why should a test dataset be kept separate from training?
+
+27. What is the difference between a model parameter and a
+    hyperparameter?
+
+END OF STUDY NOTES
