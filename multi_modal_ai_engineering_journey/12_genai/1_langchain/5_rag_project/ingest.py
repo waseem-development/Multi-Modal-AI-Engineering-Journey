@@ -86,6 +86,7 @@ def load_file(path: Path):
 def ingest_file(path: Path, vectorstore=None) -> str:
     """Add one file to the vector store. Returns a short status message."""
     path = Path(path)
+    # Reuse the provided vector store, or create/open one if none was provided.
     vectorstore = vectorstore or get_vectorstore()
 
     if not path.exists():
@@ -94,7 +95,11 @@ def ingest_file(path: Path, vectorstore=None) -> str:
         return f"Skipped (unsupported type): {path.name}"
 
     digest = file_hash(path)
-    existing = vectorstore.get(where={"file_hash": digest}, limit=1)
+    existing = vectorstore.get(
+        where={"file_hash": digest}, 
+        limit=1
+    )
+
     if existing["ids"]:
         return f"Skipped (already added): {path.name}"
 
@@ -121,7 +126,6 @@ def ingest_file(path: Path, vectorstore=None) -> str:
         vectorstore.add_documents(chunks[start : start + config.EMBED_BATCH_SIZE])
 
     return f"Added: {path.name} ({len(chunks)} chunks)"
-
 
 def ingest_path(path, vectorstore=None):
     """Add a single file, or every supported file inside a folder."""
