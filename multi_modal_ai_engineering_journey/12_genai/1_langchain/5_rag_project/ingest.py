@@ -8,6 +8,11 @@ from langchain_community.document_loaders import (
     Docx2txtLoader,
     PyPDFLoader,
     TextLoader,
+    UnstructuredPowerPointLoader,
+    BSHTMLLoader,
+    CSVLoader,
+    UnstructuredExcelLoader,
+    UnstructuredEPubLoader
 )
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -27,7 +32,9 @@ def get_vectorstore():
     )
 
 
-def file_hash(path: Path) -> str:
+def file_hash(path: Path) -> str: # The -> is called a return type annotation. 
+    # (path: Path) The parameter path is expected to be a Path object
+    
     """Hash of the file content. Used to avoid adding the same file twice."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -41,13 +48,40 @@ def load_file(path: Path):
     if ext == ".pdf":
         loader = PyPDFLoader(str(path))
     elif ext in (".txt", ".md"):
-        loader = TextLoader(str(path), encoding="utf-8")
+        loader = TextLoader(
+            str(path), 
+            encoding="utf-8"
+        )
     elif ext == ".docx":
         loader = Docx2txtLoader(str(path))
+    elif ext in (".ppt", ".pptx"):
+        loader = UnstructuredPowerPointLoader(
+            str(path),
+            mode="paged"
+        )
+    elif ext in (".html", ".htm"):
+        loader = BSHTMLLoader(
+            str(path), 
+            open_encoding="utf-8"
+        )
+    elif ext == ".csv":
+        loader = CSVLoader(
+            str(path), 
+            encoding="utf-8-sig"
+        )
+    elif ext == ".epub":
+        loader = UnstructuredEPubLoader(
+            str(path),
+            mode="single"
+        )
+    elif ext in (".xlsx", ".xls"):
+        loader = UnstructuredExcelLoader(
+            str(path),
+            mode="elements"
+        )
     else:
         raise ValueError(f"Unsupported file type: {ext}")
     return loader.load()
-
 
 def ingest_file(path: Path, vectorstore=None) -> str:
     """Add one file to the vector store. Returns a short status message."""

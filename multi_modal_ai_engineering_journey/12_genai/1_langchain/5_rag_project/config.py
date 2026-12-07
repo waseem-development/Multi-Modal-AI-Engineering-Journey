@@ -28,4 +28,4 @@ LAMBDA_MULT = 0.5     # MMR: 0 = max variety, 1 = max similarity
 # Chat memory (number of past question/answer pairs to remember)
 HISTORY_TURNS = 3
 
-SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".md", ".docx"}
+SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".md", ".docx", ".pptx", ".html", ".csv", ".epub", ".xlsx"}
