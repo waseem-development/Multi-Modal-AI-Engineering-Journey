@@ -27,7 +27,6 @@ Commands:
   /exit           quit  (0 or exit also work)
 """
 
-
 def build_chains():
     llm = ChatGoogleGenerativeAI(
         model=config.LLM_MODEL,
@@ -52,7 +51,6 @@ def build_chains():
 
     return answer_prompt | llm | parser, rewrite_prompt | llm | parser
 
-
 def retrieve(vectorstore, query, active_doc=None):
     is_broad = any(word in query.lower() for word in BROAD_WORDS)
     k = config.K_BROAD if is_broad else config.K_NORMAL
@@ -71,7 +69,6 @@ def retrieve(vectorstore, query, active_doc=None):
     )
     return retriever.invoke(query)
 
-
 def format_context(docs):
     parts = []
     for i, doc in enumerate(docs, start=1):
@@ -80,7 +77,6 @@ def format_context(docs):
         label = f"{source}, page {page}" if page else source
         parts.append(f"[Source {i}: {label}]\n{doc.page_content.strip()}")
     return "\n\n".join(parts)
-
 
 def format_sources(docs):
     seen = []
@@ -91,7 +87,6 @@ def format_sources(docs):
         if label not in seen:
             seen.append(label)
     return seen
-
 
 def handle_command(line, vectorstore, state):
     """Handle a /command. Returns False if the program should quit."""
@@ -142,7 +137,6 @@ def handle_command(line, vectorstore, state):
         print("Unknown command. Type /help to see all commands.")
 
     return True
-
 
 def main():
     vectorstore = get_vectorstore()
@@ -199,7 +193,6 @@ def main():
         state["history"].append(HumanMessage(content=line))
         state["history"].append(AIMessage(content=answer))
         state["history"] = state["history"][-2 * config.HISTORY_TURNS :]
-
 
 if __name__ == "__main__":
     main()
