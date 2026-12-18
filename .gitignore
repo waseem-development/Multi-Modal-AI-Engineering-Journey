@@ -1,59 +1,72 @@
 
-# Virtual environments
+# ==========================================
+# Virtual Environments
+# ==========================================
 pandas_env/
 python/pandas/pandas_env/
 env/
 venv/
 .venv/
 
-# Environment variables and secrets
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
 .env
 .env.*
 !.env.example
 
+# ==========================================
 # Jupyter
+# ==========================================
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
+# ==========================================
 # Python
+# ==========================================
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Distribution / packaging
+# ==========================================
+# Distribution / Packaging
+# ==========================================
 build/
 dist/
 *.egg-info/
 
-# Large binary files
+# ==========================================
+# Machine Learning Model Artifacts
+# ==========================================
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.keras
+*.pth
+*.pt
+
+# ==========================================
+# Large Binary Files
+# ==========================================
 *.so
 *.dylib
 *.dll
 *.exe
 
+# ==========================================
 # IDE
+# ==========================================
 .vscode/
 .idea/
 
-# OS files
+# ==========================================
+# OS Files
+# ==========================================
 .DS_Store
 Thumbs.db
 
+# ==========================================
 # Logs
+# ==========================================
 *.log
-
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-
-# Large binary files
-*.so
-*.dylib
-*.dll
-*.exe
-
-# IDE
-.vscode/
-.idea/
