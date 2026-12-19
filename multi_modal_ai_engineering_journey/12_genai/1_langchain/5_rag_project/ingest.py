@@ -1,174 +1,165 @@
-import hashlib
-import sys
-from pathlib import Path
+from __future__ import annotations
 
-from dotenv import load_dotenv
+import hashlib
+from pathlib import Path
+from typing import Iterable
+
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import (
-    Docx2txtLoader,
-    PyPDFLoader,
-    TextLoader,
-    UnstructuredPowerPointLoader,
-    BSHTMLLoader,
-    CSVLoader,
-    UnstructuredExcelLoader,
-    UnstructuredEPubLoader
-)
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 import config
 
-load_dotenv()
+
+def get_embeddings() -> OpenAIEmbeddings:
+    """Create the embedding model. Requires OPENAI_API_KEY in .env."""
+    return OpenAIEmbeddings(model=config.EMBEDDING_MODEL)
 
 
-def get_vectorstore():
-    """Open (or create) the one shared vector store used by the whole project."""
-    config.DB_DIR.mkdir(parents=True, exist_ok=True)
+def get_vectorstore() -> Chroma:
+    """Open or create the persistent Chroma collection."""
     return Chroma(
         collection_name=config.COLLECTION_NAME,
+        embedding_function=get_embeddings(),
         persist_directory=str(config.DB_DIR),
-        embedding_function=OpenAIEmbeddings(model=config.EMBEDDING_MODEL),
     )
 
 
-def file_hash(path: Path) -> str: # The -> is called a return type annotation. 
-    # (path: Path) The parameter path is expected to be a Path object
-    
-    """Hash of the file content. Used to avoid adding the same file twice."""
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
-def load_file(path: Path):
+def _load_documents(path: Path):
+    """Load a supported file. Imports optional loaders only when needed."""
     ext = path.suffix.lower()
+
     if ext == ".pdf":
-        loader = PyPDFLoader(str(path))
-    elif ext in (".txt", ".md"):
-        loader = TextLoader(
-            str(path), 
-            encoding="utf-8"
-        )
-    elif ext == ".docx":
-        loader = Docx2txtLoader(str(path))
-    elif ext in (".ppt", ".pptx"):
-        loader = UnstructuredPowerPointLoader(
-            str(path),
-            mode="paged"
-        )
-    elif ext in (".html", ".htm"):
-        loader = BSHTMLLoader(
-            str(path), 
-            open_encoding="utf-8"
-        )
-    elif ext == ".csv":
-        loader = CSVLoader(
-            str(path), 
-            encoding="utf-8-sig"
-        )
-    elif ext == ".epub":
-        loader = UnstructuredEPubLoader(
-            str(path),
-            mode="single"
-        )
-    elif ext in (".xlsx", ".xls"):
-        loader = UnstructuredExcelLoader(
-            str(path),
-            mode="elements"
-        )
-    else:
-        raise ValueError(f"Unsupported file type: {ext}")
-    return loader.load()
+        from langchain_community.document_loaders import PyPDFLoader
+        return PyPDFLoader(str(path)).load()
 
-def ingest_file(path: Path, vectorstore=None) -> str:
-    """Add one file to the vector store. Returns a short status message."""
-    path = Path(path)
-    # Reuse the provided vector store, or create/open one if none was provided.
-    vectorstore = vectorstore or get_vectorstore()
+    if ext in {".txt", ".md"}:
+        from langchain_community.document_loaders import TextLoader
+        return TextLoader(str(path), encoding="utf-8", autodetect_encoding=True).load()
 
-    if not path.exists():
-        return f"Not found: {path}"
+    if ext == ".docx":
+        from langchain_community.document_loaders import Docx2txtLoader
+        return Docx2txtLoader(str(path)).load()
+
+    if ext == ".pptx":
+        from langchain_community.document_loaders import UnstructuredPowerPointLoader
+        return UnstructuredPowerPointLoader(str(path)).load()
+
+    if ext == ".html":
+        from langchain_community.document_loaders import BSHTMLLoader
+        return BSHTMLLoader(str(path), open_encoding="utf-8").load()
+
+    if ext == ".csv":
+        from langchain_community.document_loaders import CSVLoader
+        return CSVLoader(str(path), encoding="utf-8").load()
+
+    if ext == ".xlsx":
+        from langchain_community.document_loaders import UnstructuredExcelLoader
+        return UnstructuredExcelLoader(str(path), mode="elements").load()
+
+    if ext == ".epub":
+        from langchain_community.document_loaders import UnstructuredEPubLoader
+        return UnstructuredEPubLoader(str(path)).load()
+
+    raise ValueError(f"Unsupported file type: {ext}")
+
+
+def _file_hash(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def ingest_file(file_path: str | Path, vectorstore=None) -> tuple[int, str]:
+    """Ingest one file. Returns (number_of_chunks_added, status_message)."""
+    path = Path(file_path).expanduser().resolve()
+
+    if not path.is_file():
+        raise FileNotFoundError(f"File not found: {path}")
+
     if path.suffix.lower() not in config.SUPPORTED_EXTENSIONS:
-        return f"Skipped (unsupported type): {path.name}"
+        raise ValueError(f"Unsupported file type: {path.suffix}")
 
-    digest = file_hash(path)
-    existing = vectorstore.get(
-        where={"file_hash": digest}, 
-        limit=1
-    )
+    vectorstore = vectorstore or get_vectorstore()
+    file_hash = _file_hash(path)
 
-    if existing["ids"]:
-        return f"Skipped (already added): {path.name}"
+    # Prevent duplicate ingestion of identical file contents.
+    existing = vectorstore.get(where={"file_hash": file_hash}, include=["metadatas"])
+    if existing.get("ids"):
+        return 0, f"Already indexed: {path.name}"
 
-    docs = [d for d in load_file(path) if d.page_content.strip()]
-    if not docs:
-        return f"Skipped (no text found, maybe a scanned PDF): {path.name}"
+    documents = _load_documents(path)
+    if not documents:
+        return 0, f"No readable text found in: {path.name}"
 
-    for d in docs:
-        d.metadata["source"] = path.name
-        d.metadata["file_hash"] = digest
-        if "page" in d.metadata:
-            d.metadata["page"] = int(d.metadata["page"]) + 1  # start pages at 1
+    for document in documents:
+        document.metadata["source"] = path.name
+        document.metadata["file_hash"] = file_hash
+        if "page" in document.metadata:
+            document.metadata["page"] = int(document.metadata["page"]) + 1
 
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=config.CHUNK_SIZE,
         chunk_overlap=config.CHUNK_OVERLAP,
+        add_start_index=True,
     )
-    chunks = splitter.split_documents(docs)
-    for i, chunk in enumerate(chunks):
-        chunk.metadata["chunk_id"] = i
+    chunks = splitter.split_documents(documents)
 
-    # Add in batches so big books do not hit API limits
+    if not chunks:
+        return 0, f"No text chunks generated for: {path.name}"
+
     for start in range(0, len(chunks), config.EMBED_BATCH_SIZE):
-        vectorstore.add_documents(chunks[start : start + config.EMBED_BATCH_SIZE])
+        vectorstore.add_documents(chunks[start:start + config.EMBED_BATCH_SIZE])
 
-    return f"Added: {path.name} ({len(chunks)} chunks)"
+    return len(chunks), f"Indexed {path.name}: {len(chunks)} chunks"
 
-def ingest_path(path, vectorstore=None):
-    """Add a single file, or every supported file inside a folder."""
+
+def ingest_path(path: str | Path, vectorstore=None) -> list[str]:
     path = Path(path).expanduser()
-    vectorstore = vectorstore or get_vectorstore()
-
-    if path.is_dir():
-        files = sorted(
-            p
-            for p in path.rglob("*")
-            if p.is_file() and p.suffix.lower() in config.SUPPORTED_EXTENSIONS
+    if path.is_file():
+        targets = [path]
+    elif path.is_dir():
+        targets = sorted(
+            item for item in path.rglob("*")
+            if item.is_file() and item.suffix.lower() in config.SUPPORTED_EXTENSIONS
         )
-        if not files:
-            return ["No supported files found in that folder."]
-        return [ingest_file(p, vectorstore) for p in files]
+    else:
+        raise FileNotFoundError(path)
 
-    return [ingest_file(path, vectorstore)]
+    results = []
+    for target in targets:
+        try:
+            _, message = ingest_file(target, vectorstore)
+        except Exception as exc:
+            message = f"Failed {target.name}: {exc}"
+        results.append(message)
+    return results
 
 
-def list_documents(vectorstore=None) -> dict:
-    """Return {file name: number of chunks} for everything in the store."""
+def list_documents(vectorstore=None) -> list[dict]:
     vectorstore = vectorstore or get_vectorstore()
-    metadatas = vectorstore.get(include=["metadatas"])["metadatas"]
-    counts = {}
-    for m in metadatas:
-        name = (m or {}).get("source", "unknown")
-        counts[name] = counts.get(name, 0) + 1
-    return dict(sorted(counts.items()))
+    data = vectorstore.get(include=["metadatas"])
+    grouped = {}
+
+    for metadata in data.get("metadatas", []):
+        if not metadata:
+            continue
+        name = metadata.get("source", "Unknown")
+        entry = grouped.setdefault(name, {"name": name, "chunks": 0})
+        entry["chunks"] += 1
+
+    return sorted(grouped.values(), key=lambda item: item["name"].lower())
 
 
-def delete_document(name: str, vectorstore=None) -> str:
+def delete_document(filename: str, vectorstore=None) -> int:
     vectorstore = vectorstore or get_vectorstore()
-    ids = vectorstore.get(where={"source": name})["ids"]
-    if not ids:
-        return f"No document named: {name}"
-    vectorstore.delete(ids=ids)
-    return f"Removed: {name} ({len(ids)} chunks)"
-
-
-if __name__ == "__main__":
-    # python ingest.py            -> add everything in ./files
-    # python ingest.py some/path  -> add one file or one folder
-    target = sys.argv[1] if len(sys.argv) > 1 else config.FILES_DIR
-    config.FILES_DIR.mkdir(exist_ok=True)
-    for message in ingest_path(target):
-        print(message)
+    matches = vectorstore.get(
+        where={"source": filename},
+        include=["metadatas"],
+    )
+    ids = matches.get("ids", [])
+    if ids:
+        vectorstore.delete(ids=ids)
+    return len(ids)

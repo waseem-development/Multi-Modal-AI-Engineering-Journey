@@ -1,31 +1,36 @@
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
-# Folders
 FILES_DIR = BASE_DIR / "files"
 PROMPTS_DIR = BASE_DIR / "prompts"
-DB_DIR = BASE_DIR / "vector_stores" / "chroma_db"
 
-# Models
-EMBEDDING_MODEL = "text-embedding-3-small"
-LLM_MODEL = "gemini-3.1-flash-lite"
-TEMPERATURE = 0.2
+# Keep this exact capitalization if your existing folder is Chroma_DB.
+DB_DIR = BASE_DIR / "vector_stores" / "Chroma_DB"
 
-# Vector store
 COLLECTION_NAME = "study_notes"
 
-# Chunking
+# Embeddings use OpenAI. Chat generation uses Gemini.
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
+TEMPERATURE = float(os.getenv("TEMPERATURE", "0.2"))
+
 CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 200
 EMBED_BATCH_SIZE = 100
 
-# Retrieval
-K_NORMAL = 5          # normal questions
-K_BROAD = 12          # summaries, quizzes, overviews
-LAMBDA_MULT = 0.5     # MMR: 0 = max variety, 1 = max similarity
-
-# Chat memory (number of past question/answer pairs to remember)
+K_NORMAL = 5
+K_BROAD = 12
+LAMBDA_MULT = 0.5
 HISTORY_TURNS = 3
 
-SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".md", ".docx", ".pptx", ".html", ".csv", ".epub", ".xlsx"}
+SUPPORTED_EXTENSIONS = {
+    ".pdf", ".txt", ".md", ".docx", ".pptx",
+    ".html", ".csv", ".epub", ".xlsx"
+}
+
+FILES_DIR.mkdir(parents=True, exist_ok=True)
+DB_DIR.parent.mkdir(parents=True, exist_ok=True)
