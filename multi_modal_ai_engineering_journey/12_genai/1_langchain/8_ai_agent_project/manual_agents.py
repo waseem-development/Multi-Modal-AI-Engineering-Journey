@@ -297,7 +297,7 @@ while True:
                 )
 
                 # ------------------------------------------------
-                # HUMAN APPROVAL
+                # Human in the Loop (HUMAN APPROVAL)
                 # ------------------------------------------------
 
                 while True:
