@@ -8,9 +8,11 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.tools import tool
 from langchain_core.messages import (
     HumanMessage,
-    SystemMessage
+    SystemMessage,
+    ToolMessage
 )
 from langchain.agents import create_agent
+from langchain.agents.middleware import wrap_tool_call
 from tavily import TavilyClient
 
 
@@ -124,6 +126,46 @@ URL: {url}
     except Exception as e:
         return f"News search failed: {e}"
 
+# Human in the loop
+@wrap_tool_call
+def human_in_the_loop(request, handler):
+    """
+    Ask the human for approval before executing a tool.
+    """
+
+    # Get the requested tool name
+    tool_name = request.tool_call["name"]
+
+    # Get the tool arguments
+    tool_args = request.tool_call["args"]
+
+    print(
+        f"\n[bold yellow]HUMAN APPROVAL REQUIRED[/bold yellow]"
+        f"\nAgent wants to execute: [cyan]{tool_name}[/cyan]"
+        f"\nArguments: {tool_args}"
+    )
+
+    # Ask for confirmation
+    confirmation = input(
+        "\nApprove this tool call? (Yes/No or Y/N): "
+    ).strip().lower()
+
+    if confirmation in ["yes", "y"]:
+
+        print("[bold green]Tool call approved![/bold green]")
+
+        # Execute the original tool
+        return handler(request)
+
+    else:
+
+        print("[bold red]Tool call rejected![/bold red]")
+
+        # Return a rejection message
+        return ToolMessage(
+            content=f"Human rejected the execution of tool '{tool_name}'. Do not execute this tool call.",
+            tool_call_id=request.tool_call["id"]
+        )
 
 # ============================================================
 # LLM CONFIGURATION
@@ -170,7 +212,8 @@ messages = [system_message]
 agent = create_agent(
     llm,
     tools = [get_weather, get_news], # tool bind
-    system_prompt = system_message
+    system_prompt = system_message,
+    middleware = [human_in_the_loop]
 )
 
 print("City Agent")
