@@ -1,11 +1,9 @@
+
 import os
 import requests
 
 from dotenv import load_dotenv
 from rich import print
-from rich.console import Console
-from rich.panel import Panel
-from rich.rule import Rule
 
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.tools import tool
@@ -24,8 +22,6 @@ from tavily import TavilyClient
 # ============================================================
 
 load_dotenv()
-
-console = Console()
 
 # Initialize Tavily client
 tavily_client = TavilyClient(
@@ -181,27 +177,6 @@ Instructions:
 
 
 # ============================================================
-# TERMINAL INTERFACE
-# ============================================================
-
-console.print(
-    Panel(
-        "[bold cyan]CITY INTELLIGENCE SYSTEM[/bold cyan]\n"
-        "[white]AI-powered Weather & News Assistant[/white]\n\n"
-        "[green]Available Tools:[/green]\n"
-        "  • Weather Information\n"
-        "  • Latest City News\n\n"
-        "[yellow]Type 'exit' to quit the application.[/yellow]",
-        title="[bold magenta]WELCOME[/bold magenta]",
-        border_style="cyan",
-        padding=(1, 3)
-    )
-)
-
-console.print(Rule(style="cyan"))
-
-
-# ============================================================
 # AGENT EXECUTION LOOP
 # ============================================================
 
@@ -210,8 +185,8 @@ messages = [system_message]
 while True:
 
     # Get user input
-    user_input = console.input(
-        "\n[bold green]You:[/bold green] "
+    user_input = input(
+        "\nYou: "
     ).strip()
 
     if not user_input:
@@ -225,25 +200,22 @@ while True:
 
         while True:
 
-            confirmation = console.input(
-                "\n[bold yellow]Are you sure you want to exit? (Y/N): [/bold yellow]"
+            confirmation = input(
+                "\nAre you sure you want to exit? (Y/N): "
             ).strip().lower()
 
             if confirmation in ["yes", "y"]:
 
-                console.print(
-                    Panel(
-                        "[bold green]Thank you for using City Intelligence System![/bold green]\n"
-                        "Goodbye!",
-                        border_style="green"
-                    )
+                print(
+                    "[bold green]Thank you for using City Intelligence System![/bold green]\n"
+                    "Goodbye!"
                 )
 
                 raise SystemExit
 
             elif confirmation in ["no", "n"]:
 
-                console.print(
+                print(
                     "[bold cyan]Continuing the conversation...[/bold cyan]"
                 )
 
@@ -251,7 +223,7 @@ while True:
 
             else:
 
-                console.print(
+                print(
                     "[bold red]Please enter either Y/N or Yes/No.[/bold red]"
                 )
 
@@ -287,13 +259,9 @@ while True:
                 tool_id = tool_call["id"]
 
                 # Display tool request
-                console.print(
-                    Panel(
-                        f"[bold cyan]Tool:[/bold cyan] {tool_name}\n"
-                        f"[bold cyan]Arguments:[/bold cyan] {tool_args}",
-                        title="[bold yellow]TOOL REQUEST[/bold yellow]",
-                        border_style="yellow"
-                    )
+                print(
+                    f"\n[bold cyan]Tool:[/bold cyan] {tool_name}\n"
+                    f"[bold cyan]Arguments:[/bold cyan] {tool_args}"
                 )
 
                 # ------------------------------------------------
@@ -302,8 +270,8 @@ while True:
 
                 while True:
 
-                    confirm = console.input(
-                        "\n[bold yellow]Allow this tool to execute? (Y/N): [/bold yellow]"
+                    confirm = input(
+                        "\nAllow this tool to execute? (Y/N): "
                     ).strip().lower()
 
                     if confirm in ["yes", "y"]:
@@ -315,7 +283,7 @@ while True:
                         break
 
                     else:
-                        console.print(
+                        print(
                             "[bold red]Please enter Y/N or Yes/No.[/bold red]"
                         )
 
@@ -337,12 +305,9 @@ while True:
 
                         tool_result = f"Tool execution failed: {e}"
 
-                    console.print(
-                        Panel(
-                            str(tool_result),
-                            title=f"[bold green]{tool_name.upper()} RESULT[/bold green]",
-                            border_style="green"
-                        )
+                    print(
+                        f"\n[bold green]{tool_name.upper()} RESULT[/bold green]\n"
+                        f"{tool_result}"
                     )
 
                 else:
@@ -354,11 +319,8 @@ while True:
                         f"explicitly requests it."
                     )
 
-                    console.print(
-                        Panel(
-                            "[bold red]Tool execution denied by user.[/bold red]",
-                            border_style="red"
-                        )
+                    print(
+                        "[bold red]Tool execution denied by user.[/bold red]"
                     )
 
                 # Append tool response to conversation history
@@ -378,14 +340,11 @@ while True:
 
         else:
 
-            console.print(
-                Panel(
-                    str(result.content),
-                    title="[bold cyan]AI ASSISTANT[/bold cyan]",
-                    border_style="cyan",
-                    padding=(1, 2)
-                )
+            print(
+                "\n[bold cyan]AI ASSISTANT[/bold cyan]\n"
+                f"{result.content}"
             )
 
             # Return to the outer loop for the next user input
             break
+        
