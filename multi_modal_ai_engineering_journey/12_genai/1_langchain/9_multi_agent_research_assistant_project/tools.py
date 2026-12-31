@@ -53,7 +53,7 @@ def scrape_url_bs(url: str) -> str:
     """
         Scrape and return clean text content form a given URL for deeper reading
     """
-    try:
+    try: 
         resp = requests.get(url, timeout=8, headers={"User-Agent": "Mozilla/5.0"})
         soup = BeautifulSoup(resp.next, html.parser)
         for tag in soup(["script", "style", "nav", "footer"]):
