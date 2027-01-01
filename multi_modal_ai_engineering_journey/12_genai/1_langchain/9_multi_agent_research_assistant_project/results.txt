@@ -1,0 +1,556 @@
+(genai_env) waseemahmed@fedora:~/AI/Multi-Modal-AI-Engineering-Journey/multi_modal_ai_engineering_journey/12_genai/1_langchain/9_multi_agent_research_assistant_project$ python3 pipeline.py
+Enter a research topic: What are the latest advances and trade-offs in small language models (SLMs) for on-device inference in 2026–2027?" (tests technical benchmarks + hardware limits
+
+[Step 1] Search agent working...
+Found 15 unique URLs.
+
+[Step 2] Reader agent scraping sources...
+Scraped 2 OK, 0 failed.
+
+[Step 3] Writer drafting report...
+
+[Step 4] Critic reviewing report...
+
+[Step 5.1] Revising (score 7/10)...
+
+=== Final Report ===
+    Advances and Trade-offs in Small Language Models for    
+              On-Device Inference (2026–2027)               
+
+Introduction                                                
+
+The landscape of artificial intelligence is rapidly         
+evolving, particularly in the realm of Small Language Models
+(SLMs). By 2026 and into 2027, SLMs are increasingly being  
+adopted for on-device inference, driven by advancements in  
+model efficiency, hardware capabilities, and the growing    
+demand for privacy and cost-effectiveness in enterprise     
+applications. This report explores the latest developments  
+in SLMs, their performance benchmarks, and the trade-offs   
+associated with their deployment.                           
+
+Key Findings                                                
+
+ 1 Performance and Cost Efficiency: SLMs are achieving      
+   performance levels comparable to larger models like      
+   GPT-3.5 and even GPT-4o on specific tasks, while         
+   operating at a fraction of the cost. For instance, a     
+   fine-tuned 7B SLM can outperform GPT-3.5 on the MMLU     
+   benchmark and match GPT-4o on domain-specific tasks, all 
+   at approximately 1/100th the inference cost (Innoviva    
+   Solution).                                               
+ 2 Hardware Advancements: The viability of on-device AI has 
+   been bolstered by significant improvements in hardware.  
+   Devices equipped with dedicated Neural Processing Units  
+   (NPUs) from manufacturers like Apple, Qualcomm, and Intel
+   can now handle SLMs efficiently, enabling real-time      
+   applications with low latency. For example, the Apple M4 
+   Neural Engine and Qualcomm's Snapdragon X Elite provide  
+   sufficient computational power for SLMs to operate       
+   effectively (Innoviva Solution).                         
+ 3 Deployment Trends: A significant shift is occurring from 
+   cloud-based AI solutions to on-device implementations.   
+   Predictions indicate that by the end of 2027, over 50% of
+   enterprise AI workloads will utilize SLMs, as they are   
+   better suited for the majority of tasks that do not      
+   require the extensive capabilities of larger models      
+   (Innoviva Solution).                                     
+ 4 Latency and User Experience: On-device SLMs are capable  
+   of delivering responses with latencies under 200         
+   milliseconds, significantly improving user experience    
+   compared to cloud-based models, which often have         
+   latencies ranging from 800 to 2000 milliseconds. This    
+   rapid response time is crucial for applications such as  
+   voice assistants and real-time analytics (Innoviva       
+   Solution).                                               
+ 5 Privacy and Compliance: SLMs enhance data privacy by     
+   processing information locally, thus minimizing the risk 
+   of data exposure associated with cloud APIs. This is     
+   particularly beneficial for industries subject to strict 
+   regulations, such as healthcare and finance, where       
+   sensitive data must remain on-premises (Innoviva         
+   Solution).                                               
+
+Limitations                                                 
+
+Despite their advantages, SLMs come with notable            
+limitations. They often struggle with tasks requiring       
+extensive contextual awareness or multi-step reasoning,     
+which larger models handle more effectively. Additionally,  
+SLMs may have a narrower scope of knowledge, as they are    
+typically trained on smaller datasets, potentially leading  
+to biases or inaccuracies in unfamiliar domains (InfoWorld).
+Furthermore, while SLMs excel in many areas, they are not a 
+complete substitute for larger models in complex reasoning  
+tasks or creative applications (Innoviva Solution).         
+
+Conclusion                                                  
+
+The advancements in Small Language Models for on-device     
+inference represent a significant shift in the AI landscape,
+emphasizing efficiency, cost-effectiveness, and privacy. As 
+hardware capabilities continue to improve and deployment    
+strategies evolve, SLMs are poised to become the backbone of
+enterprise AI applications. However, organizations must     
+carefully consider the limitations of SLMs and adopt a      
+hybrid approach where necessary, leveraging both SLMs and   
+larger models to optimize performance across various tasks. 
+
+Sources                                                     
+
+ • Innoviva Solution:                                       
+   https://innovivasolution.com/blog/small-language-models-o
+   n-device-ai-2026                                         
+ • InfoWorld:                                               
+   https://www.infoworld.com/article/4160404/small-language-
+   models-rethinking-enterprise-ai-architecture.html        
+
+=== Critic Feedback ===
+Score: 8/10 (Accuracy 3/4, Relevance 2/3, Structure 2/2, 
+Citations 1/1)
+
+Strengths:
+- The report accurately summarizes the performance and cost 
+efficiency of SLMs compared to larger models.
+- It highlights the advancements in hardware that support 
+on-device AI, which is relevant to the topic.
+- The structure is clear, with distinct sections for key 
+findings, limitations, and conclusion.
+
+Areas to Improve:
+- The report could include more recent industry news or 
+developments beyond the cited sources to enhance relevance.
+- It should address the trade-offs of SLMs more 
+comprehensively, particularly in terms of specific tasks 
+where they may underperform compared to larger models.
+
+Verdict: The report provides a solid overview of the 
+advances in small language models for on-device inference, 
+but it lacks depth in discussing trade-offs and misses some 
+recent industry developments.
+(genai_env) waseemahmed@fedora:~/AI/Multi-Modal-AI-Engineering-Journey/multi_modal_ai_engineering_journey/12_genai/1_langchain/9_multi_agent_research_assistant_project$ 
+
+
+-----------------------------------------
+(genai_env) waseemahmed@fedora:~/AI/Multi-Modal-AI-Engineering-Journey/multi_modal_ai_engineering_journey/12_genai/1_langchain/9_multi_agent_research_assistant_project$ python3 pipeline.py
+Enter a research topic: How effective is post-quantum cryptography (PQC) migration in real-world enterprises, and what are the main bottlenecks?" (tests standards/NIST sources + industry adoption
+
+[Step 1] Search agent working...
+Found 5 unique URLs.
+
+[Step 2] Reader agent scraping sources...
+Scraped 2 OK, 0 failed.
+
+[Step 3] Writer drafting report...
+
+[Step 4] Critic reviewing report...
+
+[Step 5.1] Revising (score 8/10)...
+
+=== Final Report ===
+ How Effective is Post-Quantum Cryptography (PQC) Migration 
+      in Real-World Enterprises, and What Are the Main      
+                        Bottlenecks?                        
+
+Introduction                                                
+
+The advent of quantum computing poses a significant threat  
+to traditional cryptographic systems, particularly those    
+relying on public-key infrastructures such as RSA and       
+elliptic curve cryptography (ECC). As quantum computers     
+become more capable, the urgency for enterprises to         
+transition to post-quantum cryptography (PQC) intensifies.  
+The National Institute of Standards and Technology (NIST)   
+has taken steps to address this challenge by finalizing     
+standards for PQC, yet the actual migration within          
+enterprises remains critically incomplete. This report      
+examines the effectiveness of PQC migration in real-world   
+enterprises and identifies the main bottlenecks hindering   
+adoption.                                                   
+
+Key Findings                                                
+
+ 1 NIST Standards Finalization: NIST finalized its first    
+   three post-quantum cryptography standards on August 13,  
+   2024, which include FIPS 203 (ML-KEM), FIPS 204 (ML-DSA),
+   and FIPS 205 (SLH-DSA) (Cloud Security Alliance). These  
+   standards provide a foundation for enterprises to begin  
+   integrating quantum-resistant algorithms into their      
+   systems.                                                 
+ 2 Enterprise Readiness Gap: A survey conducted in May 2025 
+   revealed that only 5% of enterprises had deployed        
+   quantum-safe encryption, while 81% reported that their   
+   cryptographic libraries and hardware security modules    
+   were not ready for PQC integration (Cloud Security       
+   Alliance). This gap highlights a significant delay       
+   between the availability of standards and their practical
+   implementation.                                          
+ 3 Complexity of Migration: The migration to PQC is         
+   complicated by the embedded nature of cryptography across
+   various systems, including legacy infrastructure, cloud  
+   services, and third-party applications. Each component   
+   requires individual assessment and adaptation, making a  
+   comprehensive transition challenging (Terralogic).       
+ 4 Vendor Dependency: Enterprises often rely on software    
+   vendors and cloud providers to implement PQC solutions.  
+   This dependency can slow down the migration process, as  
+   organizations cannot proceed faster than their vendors'  
+   readiness to support PQC (QloudBlog).                    
+ 5 Urgency of Action: The "harvest now, decrypt later"      
+   threat emphasizes the need for immediate action.         
+   Adversaries may collect encrypted data today, intending  
+   to decrypt it once quantum computers become powerful     
+   enough. This reality creates a pressing need for         
+   organizations to prioritize the migration to PQC         
+   (QloudBlog).                                             
+
+Limitations                                                 
+
+While NIST's standards provide a roadmap for PQC migration, 
+the effectiveness of these standards in real-world          
+applications remains to be fully evaluated. The complexity  
+of existing systems and the varying levels of preparedness  
+among enterprises can lead to inconsistent implementation.  
+Additionally, the rapid evolution of quantum computing      
+technology may outpace current standards, necessitating     
+ongoing updates and adaptations.                            
+
+Conclusion                                                  
+
+The transition to post-quantum cryptography is critical for 
+enterprises facing the imminent threat posed by quantum     
+computing. Despite the establishment of NIST standards,     
+significant barriers remain, including enterprise readiness,
+complexity of migration, and vendor dependencies.           
+Organizations must act swiftly to address these challenges  
+and prioritize the integration of PQC to safeguard their    
+sensitive data against future quantum threats.              
+
+Sources                                                     
+
+ • Cloud Security Alliance:                                 
+   https://labs.cloudsecurityalliance.org/research/strategic
+   -post-quantum-cryptography-migration-enterprise-roa      
+ • QloudBlog:                                               
+   https://qloudblog.com/posts/the-quantum-security-crisis-w
+   hy-2026-is-the-critical-year-for-post-quantum-cryptograph
+   y-migration                                              
+ • Terralogic:                                              
+   https://terralogic.com/blogs/post-quantum-cryptography-en
+   terprise-migration                                       
+
+=== Critic Feedback ===
+Score: 8/10 (Accuracy 3/4, Relevance 2/3, Structure 2/2, 
+Citations 1/1)
+
+Strengths:
+- The report accurately summarizes the NIST standards and 
+their significance for PQC migration.
+- It identifies key challenges enterprises face in adopting 
+PQC, such as vendor dependency and complexity of migration.
+
+Areas to Improve:
+- The report could benefit from including more recent 
+industry news or developments related to PQC adoption beyond
+the NIST standards.
+- It should provide a more balanced view by discussing both 
+the advancements in PQC and the ongoing challenges in a more
+integrated manner.
+
+Verdict: The report provides a solid overview of PQC 
+migration challenges but lacks comprehensive coverage of the
+current landscape and recent developments.
+(genai_env) waseemahmed@fedora:~/AI/Multi-Modal-AI-Engineering-Journey/multi_modal_ai_engineering_journey/12_genai/1_langchain/9_multi_agent_research_assistant_project$ 
+
+
+------------------------------------
+(genai_env) waseemahmed@fedora:~/AI/Multi-Modal-AI-Engineering-Journey/multi_modal_ai_engineering_journey/12_genai/1_langchain/9_multi_agent_research_assistant_project$ python3 pipeline.py
+Enter a research topic: What recent clinical trial results and safety concerns exist for GLP-1 drugs beyond weight loss (e.g., cardiovascular or Alzheimer's research)?" (tests peer-reviewed/FDA grounding + overclaim resistance)
+
+[Step 1] Search agent working...
+Found 5 unique URLs.
+
+[Step 2] Reader agent scraping sources...
+Scraped 1 OK, 1 failed.
+
+[Step 3] Writer drafting report...
+
+[Step 4] Critic reviewing report...
+
+[Step 5.1] Revising (score 8/10)...
+
+=== Final Report ===
+Recent Clinical Trial Results and Safety Concerns for GLP-1 
+                  Drugs Beyond Weight Loss                  
+
+Introduction                                                
+
+Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) have  
+gained attention not only for their efficacy in managing    
+type 2 diabetes and obesity but also for their potential    
+benefits in other health domains, including cardiovascular  
+health and neurodegenerative diseases like Alzheimer's.     
+Recent clinical trials have explored these avenues,         
+revealing both promising findings and significant           
+limitations.                                                
+
+Key Findings                                                
+
+ 1 Cardiovascular Benefits: The SELECT trial demonstrated   
+   that weekly subcutaneous semaglutide (2.4 mg) reduced    
+   major adverse cardiovascular events by 20% in patients   
+   with pre-existing cardiovascular disease and obesity,    
+   independent of diabetes status (PMC). This suggests a    
+   cardioprotective effect of GLP-1 RAs that extends beyond 
+   glycemic control.                                        
+ 2 Alzheimer's Disease Trials: The Phase 3 EVOKE and EVOKE+ 
+   trials assessed the impact of oral semaglutide on        
+   early-stage symptomatic Alzheimer's disease. Despite     
+   initial hopes based on preclinical studies suggesting    
+   neuroprotective mechanisms, the trials found no          
+   significant slowing of clinical progression, although    
+   some improvements in disease-related biomarkers were     
+   noted (Dove Medical Press).                              
+ 3 Neuroprotective Mechanisms: Experimental studies indicate
+   that GLP-1 RAs may reduce amyloid and tau pathology,     
+   enhance mitochondrial function, and limit                
+   neuroinflammation. However, the gap between these        
+   mechanistic insights and clinical outcomes remains a     
+   challenge, as evidenced by the negative results from the 
+   EVOKE trials (PMC).                                      
+ 4 Safety Profile: A systematic review indicated that GLP-1 
+   RAs do not significantly increase the risk of severe     
+   hypoglycemia or acute pancreatitis compared to placebo,  
+   with minimal absolute risk differences reported across   
+   multiple cardiovascular outcome trials (Research Square).
+   This suggests a favorable safety profile, although       
+   ongoing monitoring is essential.                         
+ 5 Cognitive Decline and Diabetes: Observational data       
+   suggest that GLP-1 RAs may be associated with lower rates
+   of dementia among users compared to other antidiabetic   
+   treatments. However, the lack of definitive clinical     
+   benefits in Alzheimer's trials raises questions about    
+   their effectiveness in this context (Tech Bloat).        
+
+Limitations                                                 
+
+While the findings regarding cardiovascular benefits are    
+promising, the negative outcomes in Alzheimer's trials      
+highlight the complexities of translating mechanistic       
+insights into clinical efficacy. The EVOKE trials           
+specifically illustrate that improvements in biomarkers do  
+not always correlate with meaningful clinical benefits.     
+Additionally, the long-term effects and safety of GLP-1 RAs 
+in non-diabetic populations remain inadequately studied,    
+necessitating further research to clarify their role in     
+neuroprotection and cognitive health.                       
+
+Conclusion                                                  
+
+GLP-1 receptor agonists show potential beyond weight loss,  
+particularly in cardiovascular health, but their efficacy in
+neurodegenerative diseases like Alzheimer's is still        
+uncertain. While recent trials have provided valuable       
+insights, the gap between preclinical promise and clinical  
+reality underscores the need for continued research.        
+Understanding the full spectrum of benefits and risks       
+associated with GLP-1 RAs will be crucial as these drugs    
+become more widely used in various therapeutic contexts.    
+
+Sources                                                     
+
+ • PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC13741212   
+ • Dove Medical Press:                                      
+   https://www.dovepress.com/glp-1-receptor-agonists-in-brai
+   n-aging-in-diabetes-mellitus-mechanisms-peer-reviewed-ful
+   ltext-article-DMSO                                       
+ • Tech Bloat:                                              
+   https://www.techbloat.com/semaglutide-fails-to-slow-alzhe
+   imers-in-clinical-trial.html                             
+ • PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC13461250   
+ • Research Square:                                         
+   https://www.researchsquare.com/article/rs-8788582/latest.
+   pdf                                                      
+
+=== Critic Feedback ===
+Score: 8/10 (Accuracy 3/4, Relevance 2/3, Structure 2/2, 
+Citations 1/1)
+
+Strengths:
+- The report accurately summarizes recent clinical trial 
+findings related to GLP-1 drugs, particularly in 
+cardiovascular health and Alzheimer's disease.
+- It effectively highlights the limitations of the trials, 
+particularly the disconnect between mechanistic studies and 
+clinical outcomes.
+- The structure is clear, with distinct sections for 
+introduction, key findings, limitations, and conclusion.
+
+Areas to Improve:
+- The report could improve relevance by including more 
+recent industry news or developments related to GLP-1 drugs,
+rather than focusing solely on clinical trials.
+- While the citations are mostly accurate, the report could 
+benefit from a more diverse range of sources to provide a 
+balanced view of the topic.
+
+Verdict: The report provides a solid overview of recent 
+clinical trial results and safety concerns for GLP-1 drugs, 
+but it lacks some relevance and could enhance its depth with
+additional industry context.
+(genai_env) waseemahmed@fedora:~/AI/Multi-Modal-AI-Engineering-Journey/multi_modal_ai_engineering_journey/12_genai/1_langchain/9_multi_agent_research_assistant_project$ 
+
+
+---------------------------------------
+(genai_env) waseemahmed@fedora:~/AI/Multi-Modal-AI-Engineering-Journey/multi_modal_ai_engineering_journey/12_genai/1_langchain/9_multi_agent_research_assistant_project$ python3 pipeline.py
+Enter a research topic: How are AI protein-folding and drug-discovery models performing in actual clinical pipelines versus hype?" (tests separating vendor announcements from trial outcomes)
+
+[Step 1] Search agent working...
+Found 14 unique URLs.
+
+[Step 2] Reader agent scraping sources...
+Scraped 2 OK, 0 failed.
+
+[Step 3] Writer drafting report...
+
+[Step 4] Critic reviewing report...
+
+[Step 5.1] Revising (score 8/10)...
+
+=== Final Report ===
+    How are AI Protein-Folding and Drug-Discovery Models    
+    Performing in Actual Clinical Pipelines versus Hype?    
+
+Introduction                                                
+
+Artificial intelligence (AI) has emerged as a transformative
+force in drug discovery and protein folding, promising to   
+accelerate the identification of new therapeutics and       
+enhance our understanding of biological processes. However, 
+the transition from theoretical models and vendor           
+announcements to tangible clinical outcomes raises questions
+about the actual efficacy of these technologies. This report
+examines the current state of AI-driven drug discovery and  
+protein folding models, contrasting vendor claims with      
+real-world clinical trial data.                             
+
+Key Findings                                                
+
+ 1 Clinical Pipeline Growth but No Approvals                
+   Despite significant investment and hype, no drug         
+   discovered or designed with AI has received FDA approval 
+   as of late 2026. An analysis presented at ASCO in 2026   
+   identified 117 AI-enabled drugs from 63 companies that   
+   entered clinical trials by July 2025, with 60 completing 
+   Phase 1 and 8 completing Phase 2 trials (ProteinIQ).     
+ 2 Success Rates in Early Trials                            
+   AI-discovered drugs show promising success rates in early
+   clinical trials. Of the AI-native Phase I programs with  
+   known outcomes by June 2026, 73% advanced to Phase II,   
+   compared to a historical average of 52%. However, the    
+   success rate in Phase II dropped to 41%, aligning more   
+   closely with traditional drug development averages (Axis 
+   Intelligence).                                           
+ 3 Investment Disparities                                   
+   Investment in AI drug discovery is substantial, with     
+   companies like Isomorphic Labs raising billions without  
+   having any drugs in human trials. As of November 2026,   
+   Isomorphic Labs had raised $5 billion but had not yet    
+   initiated clinical trials, highlighting a gap between    
+   funding and clinical validation (Healthcare Discovery).  
+ 4 AI Models' Limitations                                   
+   AI models, including AlphaFold, have demonstrated high   
+   accuracy in predicting protein structures but face       
+   limitations in real-world applications. For instance,    
+   AlphaFold's predictions can overlook dynamic             
+   conformations and require experimental validation. This  
+   indicates that while AI can enhance drug discovery, it   
+   cannot replace traditional methods entirely (Streamline  
+   Feed).                                                   
+ 5 Market Growth Projections                                
+   The AI drug discovery market is projected to grow        
+   significantly, with estimates ranging from $2.2 billion  
+   to $2.8 billion in 2025 and forecasts suggesting it could
+   reach $13 billion to $15 billion by the early 2030s. This
+   growth reflects increasing adoption of AI technologies in
+   various stages of drug development, although the actual  
+   impact on drug approval rates remains to be seen         
+   (ProteinIQ).                                             
+
+Limitations                                                 
+
+While the data indicates a growing interest and investment  
+in AI-driven drug discovery, several limitations must be    
+acknowledged:                                               
+
+ • Lack of FDA Approvals: The absence of approved           
+   AI-discovered drugs raises concerns about the practical  
+   applicability of these technologies.                     
+ • Variable Success Rates: Although initial success rates in
+   Phase I trials are high, the drop in Phase II success    
+   rates suggests that AI's predictive capabilities may not 
+   translate effectively to clinical efficacy.              
+ • Dependence on Traditional Validation: AI models often    
+   require experimental validation, which can slow down the 
+   drug discovery process and complicate the integration of 
+   AI into existing workflows.                              
+ • Funding vs. Outcomes: The significant funding received by
+   AI companies does not guarantee successful clinical      
+   outcomes, as evidenced by companies like Isomorphic Labs.
+
+Conclusion                                                  
+
+AI technologies in drug discovery and protein folding are   
+advancing rapidly, with substantial investments and         
+promising early trial results. However, the lack of         
+FDA-approved drugs and the challenges faced in translating  
+AI predictions into clinical success highlight the gap      
+between hype and reality. As the field evolves, ongoing     
+scrutiny of AI's role in drug discovery will be essential to
+ensure that these technologies deliver on their potential.  
+Future directions may include enhancing AI models to better 
+predict clinical outcomes and integrating AI more seamlessly
+into traditional drug development processes.                
+
+Sources                                                     
+
+ • ProteinIQ:                                               
+   https://proteiniq.io/guides/ai-drug-discovery-statistics 
+ • Axis Intelligence:                                       
+   https://axis-intelligence.com/ai-drug-discovery-statistic
+   s                                                        
+ • Healthcare Discovery:                                    
+   https://healthcarediscovery.ai/isomorphic-labs-ai-drug-di
+   scovery                                                  
+ • Streamline Feed:                                         
+   https://streamlinefeed.co.ke/news/alphafold-3-accelerates
+   -drug-discovery-but-ai-wont-instantly-cure-complex-diseas
+   es                                                       
+
+=== Critic Feedback ===
+Score: 8/10 (Accuracy 3/4, Relevance 2/3, Structure 2/2, 
+Citations 1/1)
+
+Strengths:
+- The report provides a clear overview of the current state 
+of AI in drug discovery and protein folding.
+- It effectively contrasts vendor claims with real-world 
+clinical trial data, highlighting the gap between hype and 
+reality.
+- The structure is logical, with distinct sections for key 
+findings, limitations, and conclusions.
+
+Areas to Improve:
+- The report could benefit from more detailed statistics on 
+the clinical trial outcomes of AI-discovered drugs, 
+particularly in Phase 2 and beyond.
+- Including more recent developments or ongoing trials would
+enhance the relevance of the findings.
+- The report should address the implications of the lack of 
+FDA approvals more thoroughly, discussing potential reasons 
+and future outlooks.
+
+Verdict: The report presents a well-structured analysis of 
+AI's role in drug discovery, but it could improve on depth 
+and recent developments.
+(genai_env) waseemahmed@fedora:~/AI/Multi-Modal-AI-Engineering-Journey/multi_modal_ai_engineering_journey/12_genai/1_langchain/9_multi_agent_research_assistant_project$ 

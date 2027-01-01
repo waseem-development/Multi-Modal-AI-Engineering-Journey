@@ -1,11 +1,16 @@
-langchain>=0.2.0
+langchain>=1.0
 langchain-core>=1.0
-langchain-google-genai>=4.0
+langchain-openai>=0.3
 tavily-python>=0.8
-exa-py>=2.0
-firecrawl-py>=4.0
+requests>=2.31
+beautifulsoup4>=4.12
+rich>=13.0
 pydantic>=2.5
 python-dotenv>=1.0
+
+# Optional providers (set LLM_PROVIDER=groq or gemini)
+# langchain-groq>=1.0
+# langchain-google-genai>=4.0
 
 # Testing
 pytest>=8
